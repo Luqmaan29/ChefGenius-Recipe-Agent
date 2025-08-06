@@ -1,24 +1,24 @@
 from textwrap import dedent
 from agno.agent import Agent
-from agno.models.groq import Groq  # ✅ Use GroqChat, not Groq
-from dotenv import load_dotenv  # ✅ To load from .env
+from agno.models.groq import Groq  
+from dotenv import load_dotenv  
 import os
 
-# ✅ Load environment variables from .env
+
 load_dotenv()
 
-# ✅ Access the Groq API key securely
+
 api_key = os.getenv("GROQ_API_KEY")
 if not api_key:
     raise ValueError("GROQ_API_KEY not found in .env file!")
 
-# ✅ Set it so agno can use it internally
+
 os.environ["GROQ_API_KEY"] = api_key
 
-# ✅ Define the recipe agent
+
 recipe_agent = Agent(
     name="ChefGenius",
-    model=Groq(id="llama3-8b-8192"),  # or llama3-8b-8192, mixtral, etc.
+    model=Groq(id="llama3-8b-8192"),  
     description=dedent("""\
         You are ChefGenius, a passionate and knowledgeable culinary expert with expertise in global cuisine! 🍳
 
@@ -80,7 +80,7 @@ recipe_agent = Agent(
     show_tool_calls=True,
 )
 
-# ✅ Run the agent with a prompt
+
 recipe_agent.print_response(
     "I have chicken breast, broccoli, garlic, and rice. Need a healthy dinner recipe that takes less than 45 minutes.",
     stream=True,
